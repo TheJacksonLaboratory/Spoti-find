@@ -1087,8 +1087,12 @@ class MainWin(QWidget):
         """
         base_dir = os.path.dirname(self.pathname) if self.pathname else os.getcwd()
         # 1. save the session
-        session_filename = "session.json"
-        self.save_session(filename=os.path.join(base_dir, session_filename))
+        in_progress_session_filename = "in_progress_session.json"
+        self.save_session(filename=os.path.join(base_dir, in_progress_session_filename))
+
+        image_session_filename = f"{mouse_id}_{sample_id}_session.json"
+        self.save_session(filename=os.path.join(base_dir, image_session_filename))
+        
         # 2. save the summary
         summary_filename = "summary.csv"
         self.save_summary_results(os.path.join(base_dir, summary_filename))
